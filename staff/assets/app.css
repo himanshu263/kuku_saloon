@@ -1,0 +1,152 @@
+/* staff/assets/app.css */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+    --primary: #b8860b;
+    --primary-dark: #8a6204;
+    --bg-color: #f7f5f0;
+    --surface: #ffffff;
+    --border: #e5dfd3;
+    --text-main: #18181b;
+    --text-muted: #6b7280;
+    --success: #16a34a;
+    --warning: #d97706;
+    --danger: #dc2626;
+    --info: #2563eb;
+    
+    --nav-height: 70px;
+}
+
+/* Dark Mode Support via class */
+body.dark-mode {
+    --primary: #d4af37;
+    --primary-dark: #b8860b;
+    --bg-color: #0e1015;
+    --surface: #161922;
+    --border: #262a36;
+    --text-main: #f3f4f6;
+    --text-muted: #9ca3af;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
+body { background: var(--bg-color); color: var(--text-main); -webkit-font-smoothing: antialiased; }
+
+/* Bottom Nav */
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: var(--nav-height);
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    z-index: 1000;
+    padding-bottom: env(safe-area-inset-bottom);
+}
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 500;
+    gap: 4px;
+    width: 25%;
+    transition: 0.2s;
+    cursor: pointer;
+}
+.nav-item i { font-size: 20px; }
+.nav-item.active { color: var(--primary); }
+.nav-item.active i { transform: translateY(-2px); }
+
+/* App Header */
+.app-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 60px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    z-index: 1000;
+    padding-top: env(safe-area-inset-top);
+}
+.app-header h1 { font-size: 18px; font-weight: 700; }
+.header-actions button {
+    background: none; border: none; color: var(--text-muted); font-size: 20px; cursor: pointer; padding: 5px;
+}
+
+/* Main Container */
+.app-container {
+    padding-top: calc(60px + env(safe-area-inset-top));
+    padding-bottom: calc(var(--nav-height) + env(safe-area-inset-bottom) + 20px);
+    height: 100vh;
+    overflow-y: auto;
+}
+
+/* Views */
+.view-section { display: none; padding: 20px; animation: fadeIn 0.3s ease; }
+.view-section.active { display: block; }
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Cards & Widgets */
+.kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 25px; }
+.kpi-card { background: var(--surface); padding: 15px; border-radius: 16px; border: 1px solid var(--border); box-shadow: 0 4px 6px rgba(0,0,0,0.02); }
+.kpi-card .icon { color: var(--primary); font-size: 24px; margin-bottom: 10px; }
+.kpi-card .value { font-size: 22px; font-weight: 700; color: var(--text-main); margin-bottom: 2px; }
+.kpi-card .label { font-size: 12px; color: var(--text-muted); font-weight: 500; }
+
+.section-title { font-size: 16px; font-weight: 700; margin-bottom: 15px; color: var(--text-main); }
+
+/* Next Appointment Widget */
+.next-apt-widget {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    border-radius: 16px;
+    padding: 20px;
+    color: white;
+    margin-bottom: 25px;
+    box-shadow: 0 10px 25px rgba(139, 92, 246, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+.next-apt-widget::after {
+    content: '\f274'; font-family: 'Font Awesome 6 Free'; font-weight: 900;
+    position: absolute; right: -20px; bottom: -20px; font-size: 120px; opacity: 0.1;
+}
+.next-apt-widget .countdown { font-size: 13px; font-weight: 600; background: rgba(255,255,255,0.2); padding: 4px 10px; border-radius: 20px; display: inline-block; margin-bottom: 15px; }
+.next-apt-widget .cust-name { font-size: 20px; font-weight: 700; margin-bottom: 4px; }
+.next-apt-widget .svc-name { font-size: 14px; opacity: 0.9; margin-bottom: 15px; }
+.btn-start { background: white; color: var(--primary); border: none; padding: 10px 20px; border-radius: 12px; font-weight: 700; font-size: 14px; cursor: pointer; width: 100%; transition: 0.2s; }
+.btn-start:active { transform: scale(0.98); }
+
+/* Timeline Items */
+.timeline { display: flex; flex-direction: column; gap: 15px; }
+.apt-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 15px;
+    display: flex; gap: 15px; box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+}
+.apt-time { width: 60px; text-align: center; flex-shrink: 0; }
+.apt-time .t-main { font-size: 16px; font-weight: 700; color: var(--text-main); }
+.apt-time .t-sub { font-size: 11px; color: var(--text-muted); font-weight: 600; }
+.apt-details { flex: 1; border-left: 2px solid var(--border); padding-left: 15px; }
+.apt-details.status-confirmed { border-left-color: var(--primary); }
+.apt-details.status-completed { border-left-color: var(--success); }
+.apt-details.status-cancelled { border-left-color: var(--danger); }
+.apt-details.status-in_progress { border-left-color: var(--warning); }
+.c-name { font-weight: 600; font-size: 15px; margin-bottom: 3px; }
+.s-name { font-size: 13px; color: var(--text-muted); }
+
+/* Utilities */
+.text-center { text-align: center; }
+.mt-4 { margin-top: 20px; }
+.btn-outline { border: 1px solid var(--border); background: transparent; color: var(--text-main); padding: 10px 15px; border-radius: 8px; font-weight: 600; cursor: pointer; display: block; width: 100%; }

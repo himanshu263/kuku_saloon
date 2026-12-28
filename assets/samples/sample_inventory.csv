@@ -1,0 +1,6 @@
+item_name,item_code,barcode,brand,category,mrp,selling_price,unit_cost,quantity,gst_rate,hsn_code,uom,min_stock_level
+Argan Hair Serum 100ml,KS-PRD-101,8901234567001,KUKU Pro,Hair Care,1250,1150,650,20,18,330590,bottle,5
+Keratin Shampoo 500ml,KS-PRD-102,8901234567002,KUKU Pro,Hair Care,999,950,500,15,18,330510,bottle,4
+Vitamin C Glow Mask,KS-PRD-103,8901234567003,Dermaluxe,Skincare,1800,1650,900,12,18,330499,jar,3
+Beard Growth Oil 50ml,KS-PRD-104,8901234567004,GroomX,Beard Care,699,649,320,25,18,330590,bottle,6
+Hair Color Tube Natural Black,KS-PRD-105,8901234567005,LuxeColor,Hair Color,550,520,260,30,18,330590,tube,10

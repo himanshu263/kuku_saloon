@@ -1,0 +1,44 @@
+# ── Security Headers ──────────────────────────────────────────────
+<IfModule mod_headers.c>
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-XSS-Protection "1; mode=block"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "camera=(self), microphone=(), geolocation=()"
+</IfModule>
+
+# ── Block direct access to config directory ───────────────────────
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Block internal directories from direct browser access
+    RewriteRule ^config/ - [F,L]
+    RewriteRule ^sql/ - [F,L]
+    RewriteRule ^includes/ - [F,L]
+    RewriteRule ^cron/ - [F,L]
+    RewriteRule ^modules/ - [F,L]
+    RewriteRule ^docs/ - [F,L]
+    RewriteRule ^support/config\.php$ - [F,L]
+
+    # Block hidden files (.env, .git, etc.)
+    RewriteRule (^|/)\.(?!well-known) - [F,L]
+</IfModule>
+
+# ── Block sensitive file types ────────────────────────────────────
+<FilesMatch "\.(sql|log|bak|sh|env|git|md)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# ── Disable directory browsing ────────────────────────────────────
+Options -Indexes
+
+# ── Hide PHP version ──────────────────────────────────────────────
+<IfModule mod_headers.c>
+    Header unset X-Powered-By
+</IfModule>

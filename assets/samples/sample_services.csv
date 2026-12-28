@@ -1,0 +1,7 @@
+service_name,service_code,category,category_type,duration_mins,price,gst_rate,hsn_code,gender_for
+Men Classic Haircut,SV-H101,Haircut & Styling,salon,30,450,18,999722,male
+Beard Fade & Hot Towel,SV-H102,Haircut & Styling,salon,25,350,18,999722,male
+Women Layered Cut & Blowdry,SV-H103,Haircut & Styling,salon,60,1200,18,999722,female
+Root Touchup Ammonia Free,SV-C101,Hair Color & Treatments,salon,60,1800,18,999722,both
+De-Tan Cleanup Facial,SV-F101,Facials & Skincare,spa,45,1400,18,999722,both
+Full Body Aroma Massage,SV-S101,Spa & Body Therapies,spa,60,2500,18,999723,both

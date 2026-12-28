@@ -1,0 +1,186 @@
+/* ── KUKU AI Floating Assistant Widget ── */
+.kuku-ai-fab {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 950;
+  height: 48px;
+  padding: 0 18px 0 14px;
+  border-radius: 999px;
+  border: none;
+  background: linear-gradient(135deg, #c5a059 0%, #9a6f06 100%);
+  color: #fff;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  box-shadow: 0 10px 26px rgba(154, 111, 6, 0.38);
+  transition: transform .16s ease, box-shadow .16s ease;
+}
+.kuku-ai-fab:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(154, 111, 6, 0.48); }
+.kuku-ai-fab:active { transform: scale(.96); }
+.kuku-ai-fab .ai-dot {
+  width: 8px; height: 8px; border-radius: 50%; background: #4ade80;
+  box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.28);
+}
+
+.kuku-ai-panel {
+  position: fixed;
+  right: 20px;
+  bottom: 78px;
+  z-index: 955;
+  width: 360px;
+  max-width: calc(100vw - 24px);
+  height: 500px;
+  max-height: calc(100dvh - 106px);
+  background: #ffffff;
+  color: #18181b;
+  border: 1px solid #e5dfd3;
+  border-radius: 18px;
+  box-shadow: 0 22px 54px rgba(15, 18, 25, 0.22);
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+  animation: kukuAiIn .18s ease-out;
+}
+.kuku-ai-panel.open { display: flex; }
+
+@keyframes kukuAiIn {
+  from { opacity: 0; transform: translateY(10px) scale(.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.kuku-ai-head {
+  padding: 12px 14px;
+  background: linear-gradient(135deg, #161922 0%, #232836 100%);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.28);
+}
+.kuku-ai-head-brand { display: flex; align-items: center; gap: 10px; }
+.kuku-ai-avatar {
+  width: 34px; height: 34px; border-radius: 10px;
+  background: linear-gradient(135deg, #c5a059 0%, #9a6f06 100%);
+  color: #fff; display: flex; align-items: center; justify-content: center; font-size: 15px;
+}
+.kuku-ai-title { font-size: 14px; font-weight: 800; line-height: 1.1; }
+.kuku-ai-sub { font-size: 10.5px; color: #e8c766; font-weight: 600; }
+.kuku-ai-hbtn {
+  background: rgba(255,255,255,.10); border: none; color: #e5e7eb;
+  width: 28px; height: 28px; border-radius: 8px; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; font-size: 12px;
+}
+.kuku-ai-hbtn:hover { background: rgba(255,255,255,.22); color: #fff; }
+
+.kuku-ai-msgs {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: #f7f5f0;
+}
+.kuku-ai-msg {
+  max-width: 88%;
+  padding: 9px 12px;
+  border-radius: 13px;
+  font-size: 12.8px;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.kuku-ai-msg.bot {
+  align-self: flex-start;
+  background: #ffffff;
+  color: #18181b;
+  border: 1px solid #e5dfd3;
+  border-bottom-left-radius: 4px;
+}
+.kuku-ai-msg.user {
+  align-self: flex-end;
+  background: linear-gradient(135deg, #c5a059 0%, #9a6f06 100%);
+  color: #fff;
+  border-bottom-right-radius: 4px;
+}
+.kuku-ai-links {
+  display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px;
+}
+.kuku-ai-link {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 4px 9px; border-radius: 999px;
+  background: rgba(184, 134, 11, 0.12); color: #8a6204;
+  font-size: 11px; font-weight: 700; text-decoration: none;
+  border: 1px solid rgba(184, 134, 11, 0.25);
+}
+.kuku-ai-link:hover { background: #b8860b; color: #fff; }
+
+.kuku-ai-sugs {
+  display: flex; gap: 5px; overflow-x: auto; padding: 7px 10px 4px;
+  background: #ffffff; border-top: 1px solid #e5dfd3;
+}
+.kuku-ai-sugs::-webkit-scrollbar { height: 0; }
+.kuku-ai-chip {
+  flex-shrink: 0; padding: 5px 10px; border-radius: 999px;
+  border: 1px solid #e5dfd3; background: #f1ede4; color: #18181b;
+  font-size: 11px; font-weight: 600; cursor: pointer; font-family: inherit;
+}
+.kuku-ai-chip:hover { border-color: #b8860b; color: #9a6f06; }
+
+.kuku-ai-form {
+  display: flex; align-items: center; gap: 7px;
+  padding: 8px 10px 10px; background: #ffffff;
+}
+.kuku-ai-input {
+  flex: 1; height: 38px; border-radius: 10px; border: 1.5px solid #e5dfd3;
+  background: #f7f5f0; color: #18181b; padding: 0 11px;
+  font-family: inherit; font-size: 13px; outline: none;
+}
+.kuku-ai-input:focus { border-color: #b8860b; }
+.kuku-ai-send {
+  width: 38px; height: 38px; border-radius: 10px; border: none;
+  background: linear-gradient(135deg, #c5a059 0%, #9a6f06 100%);
+  color: #fff; cursor: pointer; font-size: 14px; flex-shrink: 0;
+}
+.kuku-ai-send:disabled { opacity: .45; cursor: not-allowed; }
+
+/* Dark Mode support for both [data-theme="dark"] and html.dark-mode */
+[data-theme="dark"] .kuku-ai-panel,
+html.dark-mode .kuku-ai-panel {
+  background: #151821; color: #f3f4f6; border-color: #262b38;
+}
+[data-theme="dark"] .kuku-ai-msgs,
+html.dark-mode .kuku-ai-msgs { background: #0c0e13; }
+[data-theme="dark"] .kuku-ai-msg.bot,
+html.dark-mode .kuku-ai-msg.bot {
+  background: #1c202b; color: #f3f4f6; border-color: #262b38;
+}
+[data-theme="dark"] .kuku-ai-sugs,
+html.dark-mode .kuku-ai-sugs,
+[data-theme="dark"] .kuku-ai-form,
+html.dark-mode .kuku-ai-form {
+  background: #151821; border-color: #262b38;
+}
+[data-theme="dark"] .kuku-ai-chip,
+html.dark-mode .kuku-ai-chip {
+  background: #1c202b; color: #f3f4f6; border-color: #262b38;
+}
+[data-theme="dark"] .kuku-ai-input,
+html.dark-mode .kuku-ai-input {
+  background: #0c0e13; color: #f3f4f6; border-color: #262b38;
+}
+[data-theme="dark"] .kuku-ai-link,
+html.dark-mode .kuku-ai-link {
+  color: #e8c766; background: rgba(212, 175, 55, 0.14); border-color: rgba(212, 175, 55, 0.30);
+}
+
+@media (max-width: 768px) {
+  .kuku-ai-fab { right: 14px; bottom: 76px; height: 44px; padding: 0 14px 0 12px; font-size: 12.5px; }
+  .kuku-ai-panel { right: 12px; bottom: 128px; height: 430px; }
+}

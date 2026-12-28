@@ -1,0 +1,79 @@
+====================================================================
+  KUKU SALOON ERP — ALL LOCAL LOGIN CREDENTIALS
+  (Keep private — blocked from web access via .htaccess)
+  Default Password for ALL accounts below: Admin@123
+  Owner Security PIN (for sensitive edits): 1234
+====================================================================
+
+1. MAIN ERP LOGIN
+   URL: http://localhost/saloon/login.php
+   Login with: Username OR Mobile Number OR Employee Code
+
+   [OWNER TAB]
+   - Super Admin (Full setup, Modules On/Off, System Config, Audit Log)
+     Username : superadmin
+     Mobile   : 9811000000
+     Password : Admin@123
+     Lands On : http://localhost/saloon/admin/superadmin.php
+
+   - Client Admin / Owner (Salon ERP with enabled modules only)
+     Username : owner
+     Mobile   : 9811000001
+     Password : Admin@123
+     Lands On : http://localhost/saloon/admin/index.php
+
+   [ADMIN TAB — Branch Managers]
+   - Main Studio Manager (KUKU Saloon - Main Studio)
+     Username : admin_main
+     Mobile   : 9811001122
+     Password : Admin@123
+     Branch   : KUKU Saloon - Main Studio (OUTLET_ID = 1)
+
+   - West Lounge Manager (KUKU Saloon - West Lounge)
+     Username : admin_west
+     Mobile   : 9811003344
+     Password : Admin@123
+     Branch   : KUKU Saloon - West Lounge (OUTLET_ID = 2)
+
+   [STAFF TAB — Also works on Staff Portal URL below]
+   - Generic Staff User (users table)
+     Username : staff
+     Mobile   : 9811110099
+     Password : Admin@123
+
+--------------------------------------------------------------------
+2. STAFF PORTAL & EMPLOYEE LOGINS
+   URL: http://localhost/saloon/staff/login.php
+   (Also works on http://localhost/saloon/login.php -> Staff tab)
+   (Also works on http://localhost/saloon/attendance_kiosk.php)
+
+   Emp Code | Mobile     | Name          | Role         | Password
+   ---------+------------+---------------+--------------+----------
+   EMP001   | 9811110001 | Aarav Sharma  | stylist      | Admin@123
+   EMP002   | 9811110002 | Meera Kapoor  | beautician   | Admin@123
+   EMP003   | 9811110003 | Riya Verma    | therapist    | Admin@123
+   EMP004   | 9811110004 | Kabir Mehta   | stylist      | Admin@123
+   EMP005   | 9811110005 | Neha Joshi    | receptionist | Admin@123
+   EMP006   | 9811110006 | Simran Kaur   | beautician   | Admin@123
+
+--------------------------------------------------------------------
+3. MOBILE-FRIENDLY STAFF ATTENDANCE KIOSK (No Admin Login Required)
+   URL: http://localhost/saloon/attendance_kiosk.php
+   Face-Only Mobile View: http://localhost/saloon/face_attendance.php
+   Designed for mobile & tablet — staff can clock in/out using:
+   - Employee Code (EMP001-EMP006) + Admin@123
+   - Registered Mobile Number (9811110001-9811110006) + Admin@123
+   - Face Scan (camera recognition)
+
+   HR Admin Attendance Logs (integrated inside HR module):
+   URL: http://localhost/saloon/admin/attendance.php
+   (Login as Super Admin, Owner, or Branch Manager)
+
+--------------------------------------------------------------------
+4. PUBLIC PORTALS (No Login Required)
+   - Website Landing Page: http://localhost/saloon/website.php
+   - Online Self-Booking : http://localhost/saloon/online_booking.php
+   - Support Ticket Form : http://localhost/saloon/support/ticket.php
+   - Track Ticket        : http://localhost/saloon/support/ticket_view.php
+   - Customer Feedback   : http://localhost/saloon/feedback.php
+====================================================================

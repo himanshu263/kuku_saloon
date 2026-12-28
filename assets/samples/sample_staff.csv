@@ -1,0 +1,6 @@
+emp_code,emp_name,mobile,email,gender,role,designation,department,joining_date,commission_type,commission_value,basic_salary
+EMP101,Arjun Rao,9811220101,arjun.rao@kukusaloon.com,male,stylist,Senior Barber,Hair Studio,2026-01-10,percentage,15,28000
+EMP102,Priya Singh,9811220102,priya.singh@kukusaloon.com,female,beautician,Skin Therapist,Skincare,2026-02-01,percentage,12,26000
+EMP103,Zoya Khan,9811220103,zoya.khan@kukusaloon.com,female,stylist,Color Specialist,Hair Studio,2026-02-15,percentage,18,34000
+EMP104,Dev Patel,9811220104,dev.patel@kukusaloon.com,male,therapist,Spa Therapist,Wellness,2026-03-01,fixed,200,25000
+EMP105,Anjali Gupta,9811220105,anjali.g@kukusaloon.com,female,receptionist,Front Desk Executive,Reception,2026-03-10,percentage,0,22000
