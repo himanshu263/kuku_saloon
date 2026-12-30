@@ -504,7 +504,7 @@ $esc = fn($v): string => htmlspecialchars((string)($v ?? ''), ENT_QUOTES, 'UTF-8
           'about'        => ['label' => 'About',       'href' => '#about'],
           'services'     => ['label' => 'Services',    'href' => '#services'],
           'packages'     => ['label' => 'Packages',    'href' => '#packages', 'cond' => !empty($packages)],
-          'gallery'      => ['label' => 'Gallery',     'href' => '#gallery',  'cond' => !empty($cms['gallery'])],
+          'gallery'      => ['label' => 'Gallery',     'href' => '#gallery',  'cond' => !empty($cms['gallery']) || !empty($cmsEnabled['gallery'])],
           'testimonials' => ['label' => 'Reviews',     'href' => '#testimonials', 'cond' => !empty($cms['testimonials'])],
           'portals'      => ['label' => 'Portals',     'href' => '#portals'],
           'branches'     => ['label' => 'Branches',    'href' => '#branches', 'cond' => !empty($outlets)],
@@ -593,7 +593,7 @@ $esc = fn($v): string => htmlspecialchars((string)($v ?? ''), ENT_QUOTES, 'UTF-8
       return ($secIndex++ % 2 === 1) ? 'section-alt' : '';
   };
   foreach ($cmsOrder as $secKey):
-      if (empty($cmsEnabled[$secKey])) continue;
+      if (empty($cmsEnabled[$secKey]) && $secKey !== 'gallery') continue;
       if ($secKey === 'about'):
   ?>
   <!-- About Us -->
